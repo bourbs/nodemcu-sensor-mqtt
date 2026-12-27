@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 640" font-family="Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">Door sensor wiring</title>
+  <desc id="d">Front Door switch between D1 (GPIO5) and GND, Back Door switch between D2 (GPIO4) and GND, Garage Entry switch between D5 (GPIO14) and GND.</desc>
+  <rect width="900" height="640" fill="#ffffff"/>
+  <text x="40" y="40" font-size="22" font-weight="bold" fill="#1f2328">Door sensor wiring</text>
+  <!-- board, seen from above with the USB port at the bottom -->
+  <rect x="60" y="80" width="300" height="510" rx="14" fill="#1b2a5c"/>
+  <path d="M100 118V98H125V118H150V98H175V118H200V98H225V118H250V98H275" fill="none" stroke="#d4a72c" stroke-width="4"/>
+  <rect x="100" y="140" width="150" height="130" rx="4" fill="#8c959f"/>
+  <text x="175" y="211" font-size="18" text-anchor="middle" fill="#1f2328">ESP8266</text>
+  <text x="175" y="370" font-size="20" font-weight="bold" text-anchor="middle" fill="#ffffff">NodeMCU</text>
+  <rect x="175" y="566" width="70" height="40" rx="4" fill="#afb8c1"/>
+  <text x="210" y="592" font-size="14" text-anchor="middle" fill="#1f2328">USB</text>
+  <circle cx="345" cy="130" r="7" fill="#d0d7de" stroke="#ffffff" stroke-width="2"/>
+  <text x="328" y="135" font-size="15" text-anchor="end" fill="#ffffff">D0</text>
+  <circle cx="345" cy="160" r="7" fill="#1f6feb" stroke="#ffffff" stroke-width="2"/>
+  <text x="328" y="165" font-size="15" text-anchor="end" fill="#ffffff" font-weight="bold">D1</text>
+  <circle cx="345" cy="190" r="7" fill="#8250df" stroke="#ffffff" stroke-width="2"/>
+  <text x="328" y="195" font-size="15" text-anchor="end" fill="#ffffff" font-weight="bold">D2</text>
+  <circle cx="345" cy="220" r="7" fill="#d0d7de" stroke="#ffffff" stroke-width="2"/>
+  <text x="328" y="225" font-size="15" text-anchor="end" fill="#ffffff">D3</text>
+  <circle cx="345" cy="250" r="7" fill="#d0d7de" stroke="#ffffff" stroke-width="2"/>
+  <text x="328" y="255" font-size="15" text-anchor="end" fill="#ffffff">D4</text>
+  <circle cx="345" cy="280" r="7" fill="#d0d7de" stroke="#ffffff" stroke-width="2"/>
+  <text x="328" y="285" font-size="15" text-anchor="end" fill="#ffffff">3V3</text>
+  <circle cx="345" cy="310" r="7" fill="#1f2328" stroke="#ffffff" stroke-width="2"/>
+  <text x="328" y="315" font-size="15" text-anchor="end" fill="#ffffff" font-weight="bold">GND</text>
+  <circle cx="345" cy="340" r="7" fill="#bc4c00" stroke="#ffffff" stroke-width="2"/>
+  <text x="328" y="345" font-size="15" text-anchor="end" fill="#ffffff" font-weight="bold">D5</text>
+  <circle cx="345" cy="370" r="7" fill="#d0d7de" stroke="#ffffff" stroke-width="2"/>
+  <text x="328" y="375" font-size="15" text-anchor="end" fill="#ffffff">D6</text>
+  <circle cx="345" cy="400" r="7" fill="#d0d7de" stroke="#ffffff" stroke-width="2"/>
+  <text x="328" y="405" font-size="15" text-anchor="end" fill="#ffffff">D7</text>
+  <circle cx="345" cy="430" r="7" fill="#d0d7de" stroke="#ffffff" stroke-width="2"/>
+  <text x="328" y="435" font-size="15" text-anchor="end" fill="#ffffff">D8</text>
+  <circle cx="345" cy="460" r="7" fill="#d0d7de" stroke="#ffffff" stroke-width="2"/>
+  <text x="328" y="465" font-size="15" text-anchor="end" fill="#ffffff">RX</text>
+  <circle cx="345" cy="490" r="7" fill="#d0d7de" stroke="#ffffff" stroke-width="2"/>
+  <text x="328" y="495" font-size="15" text-anchor="end" fill="#ffffff">TX</text>
+  <circle cx="345" cy="520" r="7" fill="#d0d7de" stroke="#ffffff" stroke-width="2"/>
+  <text x="328" y="525" font-size="15" text-anchor="end" fill="#ffffff">GND</text>
+  <circle cx="345" cy="550" r="7" fill="#d0d7de" stroke="#ffffff" stroke-width="2"/>
+  <text x="328" y="555" font-size="15" text-anchor="end" fill="#ffffff">3V3</text>
+  <!-- Front Door: D1 / GPIO5 -->
+  <path d="M352 160H450V100H600" fill="none" stroke="#1f6feb" stroke-width="4"/>
+  <circle cx="600" cy="100" r="6" fill="#1f6feb"/><circle cx="690" cy="100" r="6" fill="#1f2328"/>
+  <path d="M600 100L684 74" stroke="#1f2328" stroke-width="4" stroke-linecap="round"/>
+  <path d="M690 100H800" stroke="#1f2328" stroke-width="4"/>
+  <text x="470" y="88" font-size="15" fill="#1f6feb" font-weight="bold">D1 / GPIO5</text>
+  <text x="645" y="130" font-size="17" text-anchor="middle" fill="#1f2328">Front Door</text>
+  <!-- Back Door: D2 / GPIO4 -->
+  <path d="M352 190H450V190H600" fill="none" stroke="#8250df" stroke-width="4"/>
+  <circle cx="600" cy="190" r="6" fill="#8250df"/><circle cx="690" cy="190" r="6" fill="#1f2328"/>
+  <path d="M600 190L684 164" stroke="#1f2328" stroke-width="4" stroke-linecap="round"/>
+  <path d="M690 190H800" stroke="#1f2328" stroke-width="4"/>
+  <text x="470" y="178" font-size="15" fill="#8250df" font-weight="bold">D2 / GPIO4</text>
+  <text x="645" y="220" font-size="17" text-anchor="middle" fill="#1f2328">Back Door</text>
+  <!-- Garage Entry: D5 / GPIO14 -->
+  <path d="M352 340H450V400H600" fill="none" stroke="#bc4c00" stroke-width="4"/>
+  <circle cx="600" cy="400" r="6" fill="#bc4c00"/><circle cx="690" cy="400" r="6" fill="#1f2328"/>
+  <path d="M600 400L684 374" stroke="#1f2328" stroke-width="4" stroke-linecap="round"/>
+  <path d="M690 400H800" stroke="#1f2328" stroke-width="4"/>
+  <text x="470" y="388" font-size="15" fill="#bc4c00" font-weight="bold">D5 / GPIO14</text>
+  <text x="645" y="430" font-size="17" text-anchor="middle" fill="#1f2328">Garage Entry</text>
+  <!-- shared ground -->
+  <path d="M352 310H800M800 98V402" fill="none" stroke="#1f2328" stroke-width="4"/>
+  <circle cx="800" cy="190" r="6" fill="#1f2328"/><circle cx="800" cy="310" r="6" fill="#1f2328"/>
+  <text x="470" y="300" font-size="15" font-weight="bold" fill="#1f2328">GND (any GND pin works)</text>
+  <text x="420" y="490" font-size="16" fill="#1f2328">Switches are drawn open. Door closed = switch closed = pin low.</text>
+  <text x="420" y="516" font-size="16" fill="#1f2328">Pull-ups are inside the ESP8266, so no resistors are needed.</text>
+  <text x="420" y="542" font-size="16" fill="#1f2328">Avoid D3, D4 and D8: they set the boot mode.</text>
+</svg>

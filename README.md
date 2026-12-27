@@ -1,15 +1,56 @@
 # nodemcu-sensor-mqtt
-A project to report home alarm sensor status via MQTT using a [NodeMCU](https://github.com/nodemcu/nodemcu-firmware) development board.
+Reports home alarm door sensors to [Home Assistant](https://www.home-assistant.io/) from a NodeMCU (ESP8266) board.
+
+The project is moving from a NodeMCU Lua script that used MQTT to [ESPHome](https://esphome.io/) and its native Home Assistant API. The original script is still here, see [Original Lua version](#original-lua-version).
 
 ## Hardware
-This was a pretty simple build, using only a few components
-
 * NodeMCU Development Board (can easily be found on [Amazon](https://www.amazon.com/HiLetgo-Version-NodeMCU-Internet-Development/dp/B010O1G1ES/) or [AliExpress](https://www.aliexpress.com/item/1PCS-Wireless-module-CH340-NodeMcu-V3-Lua-WIFI-Internet-of-Things-development-board-based-ESP8266/32665100123.html))
 
 * Door sensors (any kind of switch will do)
 
-## Firmware Requirements
-This project runs using a customized NodeMCU firmware package from the [Cloud Build Service](http://nodemcu-build.com/). The following modules are needed:
+## Wiring
+Each switch connects one pin to ground. The ESP8266's internal pull-up resistors are used, so no other parts are needed.
+
+| Door | Board pin | GPIO |
+|---|---|---|
+| Front Door | D1 | GPIO5 |
+| Back Door | D2 | GPIO4 |
+| Garage Entry | D5 | GPIO14 |
+
+When a door is closed, its switch is closed and the pin reads low. When the door is open, the pin reads high.
+
+![Wiring diagram: Front Door on D1, Back Door on D2 and Garage Entry on D5, each switched to GND](extra/wiring.svg)
+
+If you add more doors, avoid D3, D4 and D8. The ESP8266 reads those pins when it starts, so a switch on one of them can stop the board from booting. Older versions of this diagram showed the garage door on D3; D5 is correct.
+
+## ESPHome setup
+**esphome/door-sensor.yaml** contains the device settings and the door pins. The device is named `door-sensor` and connects to Home Assistant over the encrypted native API, with no MQTT broker.
+
+**esphome/secrets.yaml.example** lists the secrets it needs:
+
+| Key | Value |
+|---|---|
+| `wifi_ssid` | WiFi network name |
+| `wifi_password` | WiFi password |
+| `door_sensor_api_key` | Encryption key, a random 32-byte value in base64. Create one with `openssl rand -base64 32`. |
+
+1. Copy `door-sensor.yaml` to your ESPHome configuration folder.
+2. Add the three keys to the `secrets.yaml` in that folder. If you already have a `secrets.yaml`, add to it instead of replacing it. Never commit it.
+3. Install over a USB data cable the first time. Later updates can go over WiFi and use the same encryption key. See ESPHome's [connection guide](https://esphome.io/guides/physical_device_connection/).
+4. Add the device in Home Assistant under **Settings > Devices & services**, and enter the encryption key if asked.
+
+Home Assistant then shows **Front Door**, **Back Door** and **Garage Entry**, plus a diagnostic **Status** sensor.
+
+Flashing ESPHome replaces the Lua firmware and script, and the old `door/alarm/...` MQTT topics stop. Point any automations that use them at the new entities.
+
+## Original Lua version
+The Lua script publishes `open` or `closed` over MQTT to one topic per door. It uses the same wiring.
+
+**secrets.lua** contains the WiFi SSID/PSK and the MQTT broker credentials. Use `secrets.lua.example` as a base.
+
+**config.lua** contains the pin to door mappings, the MQTT topic prefix and the payloads. It uses the board's pin numbers (1, 2 and 5 for D1, D2 and D5), not GPIO numbers.
+
+It needs a NodeMCU firmware build from the [Cloud Build Service](http://nodemcu-build.com/) with these modules:
 * file
 * gpio
 * mqtt
@@ -19,20 +60,9 @@ This project runs using a customized NodeMCU firmware package from the [Cloud Bu
 * uart
 * wifi
 
-## Configuration
-**secrets.yaml** contains the WiFi SSID/PSK and the MQTT broker credentials. Use the secrets.yaml.example file as a base.
-
-**config.yaml** contains GPIO pin/device mappings as well as some basic MQTT topic/payload configuration.
-
-## Circuit Digram
-The GPIO pins are configured with the weak internal pull-up resistor enabled. The switches are then connected to ground. When a switch is closed, the GPIO pin reads low.
-
-![Circuit Diagram](https://raw.githubusercontent.com/patrickeasters/nodemcu-sensor-mqtt/master/extra/nodemcu-sensor_schem.png)
-
-## MQTT
-This code publishes a payload of open or closed to an individual topic for each sensor. The topic prefix, topic names, and payload are defined in config.yaml.
-
 ## Other Links
-[Blog post](https://patrickeasters.com/integrating-existing-home-security-sensors-with-mqtt/)
+This project is based on [patrickeasters/nodemcu-sensor-mqtt](https://github.com/patrickeasters/nodemcu-sensor-mqtt).
 
-[My full Home Assistant Configuration](https://github.com/patrickeasters/smart-house)
+[Original blog post](https://patrickeasters.com/integrating-existing-home-security-sensors-with-mqtt/)
+
+[Patrick Easters' full Home Assistant Configuration](https://github.com/patrickeasters/smart-house)
