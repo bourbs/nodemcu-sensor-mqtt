@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 640" font-family="Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
   <title id="t">Door sensor wiring</title>
-  <desc id="d">Front Door switch between D1 (GPIO5) and GND, Back Door switch between D2 (GPIO4) and GND, Garage Entry switch between D5 (GPIO14) and GND.</desc>
+  <desc id="d">Front Door switch between D1 (GPIO5) and GND, Garage Entry switch between D2 (GPIO4) and GND, Back Door switch between D5 (GPIO14) and GND.</desc>
   <rect width="900" height="640" fill="#ffffff"/>
   <text x="40" y="40" font-size="22" font-weight="bold" fill="#1f2328">Door sensor wiring</text>
   <!-- board, seen from above with the USB port at the bottom -->
@@ -48,20 +48,20 @@
   <path d="M690 100H800" stroke="#1f2328" stroke-width="4"/>
   <text x="470" y="88" font-size="15" fill="#1f6feb" font-weight="bold">D1 / GPIO5</text>
   <text x="645" y="130" font-size="17" text-anchor="middle" fill="#1f2328">Front Door</text>
-  <!-- Back Door: D2 / GPIO4 -->
+  <!-- Garage Entry: D2 / GPIO4 -->
   <path d="M352 190H450V190H600" fill="none" stroke="#8250df" stroke-width="4"/>
   <circle cx="600" cy="190" r="6" fill="#8250df"/><circle cx="690" cy="190" r="6" fill="#1f2328"/>
   <path d="M600 190L684 164" stroke="#1f2328" stroke-width="4" stroke-linecap="round"/>
   <path d="M690 190H800" stroke="#1f2328" stroke-width="4"/>
   <text x="470" y="178" font-size="15" fill="#8250df" font-weight="bold">D2 / GPIO4</text>
-  <text x="645" y="220" font-size="17" text-anchor="middle" fill="#1f2328">Back Door</text>
-  <!-- Garage Entry: D5 / GPIO14 -->
+  <text x="645" y="220" font-size="17" text-anchor="middle" fill="#1f2328">Garage Entry</text>
+  <!-- Back Door: D5 / GPIO14 -->
   <path d="M352 340H450V400H600" fill="none" stroke="#bc4c00" stroke-width="4"/>
   <circle cx="600" cy="400" r="6" fill="#bc4c00"/><circle cx="690" cy="400" r="6" fill="#1f2328"/>
   <path d="M600 400L684 374" stroke="#1f2328" stroke-width="4" stroke-linecap="round"/>
   <path d="M690 400H800" stroke="#1f2328" stroke-width="4"/>
   <text x="470" y="388" font-size="15" fill="#bc4c00" font-weight="bold">D5 / GPIO14</text>
-  <text x="645" y="430" font-size="17" text-anchor="middle" fill="#1f2328">Garage Entry</text>
+  <text x="645" y="430" font-size="17" text-anchor="middle" fill="#1f2328">Back Door</text>
   <!-- shared ground -->
   <path d="M352 310H800M800 98V402" fill="none" stroke="#1f2328" stroke-width="4"/>
   <circle cx="800" cy="190" r="6" fill="#1f2328"/><circle cx="800" cy="310" r="6" fill="#1f2328"/>
