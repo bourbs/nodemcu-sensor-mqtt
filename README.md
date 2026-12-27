@@ -21,7 +21,7 @@ When a door is closed, its switch is closed and the pin reads low. When the door
 
 ![Wiring diagram: Front Door on D1, Back Door on D2 and Garage Entry on D5, each switched to GND](extra/wiring.svg)
 
-**Check the garage door wire before you power the board.** Older versions of this diagram showed it on D3 (GPIO0). The ESP8266 reads GPIO0 when it starts, so a closed door on that pin stops the program from running. If you add more doors, avoid D3, D4 and D8 for the same reason.
+If you add more doors, avoid D3, D4 and D8. The ESP8266 reads those pins when it starts, so a switch on one of them can stop the board from booting. Older versions of this diagram showed the garage door on D3; D5 is correct.
 
 ## Original Lua version
 The Lua script publishes `open` or `closed` over MQTT to one topic per door. It uses the same wiring.
