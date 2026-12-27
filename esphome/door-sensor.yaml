@@ -39,7 +39,7 @@ binary_sensor:
     name: Back Door
     device_class: door
     pin:
-      number: GPIO4  # D2
+      number: GPIO14  # D5
       mode: INPUT_PULLUP
     filters:
       - delayed_on_off: 50ms
@@ -48,7 +48,7 @@ binary_sensor:
     name: Garage Entry
     device_class: door
     pin:
-      number: GPIO14  # D5
+      number: GPIO4  # D2
       mode: INPUT_PULLUP
     filters:
       - delayed_on_off: 50ms
