@@ -23,6 +23,26 @@ When a door is closed, its switch is closed and the pin reads low. When the door
 
 If you add more doors, avoid D3, D4 and D8. The ESP8266 reads those pins when it starts, so a switch on one of them can stop the board from booting. Older versions of this diagram showed the garage door on D3; D5 is correct.
 
+## ESPHome setup
+**esphome/door-sensor.yaml** contains the device settings and the door pins. The device is named `door-sensor` and connects to Home Assistant over the encrypted native API, with no MQTT broker.
+
+**esphome/secrets.yaml.example** lists the secrets it needs:
+
+| Key | Value |
+|---|---|
+| `wifi_ssid` | WiFi network name |
+| `wifi_password` | WiFi password |
+| `door_sensor_api_key` | Encryption key, a random 32-byte value in base64. Create one with `openssl rand -base64 32`. |
+
+1. Copy `door-sensor.yaml` to your ESPHome configuration folder.
+2. Add the three keys to the `secrets.yaml` in that folder. If you already have a `secrets.yaml`, add to it instead of replacing it. Never commit it.
+3. Install over a USB data cable the first time. Later updates can go over WiFi and use the same encryption key. See ESPHome's [connection guide](https://esphome.io/guides/physical_device_connection/).
+4. Add the device in Home Assistant under **Settings > Devices & services**, and enter the encryption key if asked.
+
+Home Assistant then shows **Front Door**, **Back Door** and **Garage Entry**, plus a diagnostic **Status** sensor.
+
+Flashing ESPHome replaces the Lua firmware and script, and the old `door/alarm/...` MQTT topics stop. Point any automations that use them at the new entities.
+
 ## Original Lua version
 The Lua script publishes `open` or `closed` over MQTT to one topic per door. It uses the same wiring.
 
