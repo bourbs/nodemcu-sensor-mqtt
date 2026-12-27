@@ -1,7 +1,7 @@
 # nodemcu-sensor-mqtt
 Reports home alarm door sensors to [Home Assistant](https://www.home-assistant.io/) from a NodeMCU (ESP8266) board.
 
-The project is moving from a NodeMCU Lua script that used MQTT to [ESPHome](https://esphome.io/) and its native Home Assistant API. The original script is still here, see [Original Lua version](#original-lua-version).
+It runs [ESPHome](https://esphome.io/) and uses its native Home Assistant API. The NodeMCU Lua script it replaced is kept in `archive/lua/`, see [Original Lua version](#original-lua-version).
 
 ## Hardware
 * NodeMCU Development Board (can easily be found on [Amazon](https://www.amazon.com/HiLetgo-Version-NodeMCU-Internet-Development/dp/B010O1G1ES/) or [AliExpress](https://www.aliexpress.com/item/1PCS-Wireless-module-CH340-NodeMcu-V3-Lua-WIFI-Internet-of-Things-development-board-based-ESP8266/32665100123.html))
@@ -44,7 +44,7 @@ Home Assistant then shows **Front Door**, **Back Door** and **Garage Entry**, pl
 Flashing ESPHome replaces the Lua firmware and script, and the old `door/alarm/...` MQTT topics stop. Point any automations that use them at the new entities.
 
 ## Original Lua version
-The Lua script publishes `open` or `closed` over MQTT to one topic per door. It uses the same three pins, but `config.lua` names pin 2 Back Door and pin 5 Garage Entry, the opposite of the wiring above. Swap those two names if you go back to it.
+The Lua files are in `archive/lua/` and are no longer used. The script publishes `open` or `closed` over MQTT to one topic per door. It uses the same three pins, but `config.lua` names pin 2 Back Door and pin 5 Garage Entry, the opposite of the wiring above. Swap those two names if you go back to it.
 
 **secrets.lua** contains the WiFi SSID/PSK and the MQTT broker credentials. Use `secrets.lua.example` as a base.
 
